@@ -19,20 +19,24 @@
 
 ## 好作品
 
-- **入口与分工**：`SKILL.md`（name/description YAML frontmatter）给出铁律与六步流程；四个脚本各自负责
+- **入口与分工**：`SKILL.md`（name/description YAML frontmatter）给出铁律与六步流程；五个脚本各自负责
   一段：`tools/unify_series.py`（风格提取与统一、术语规范化、素材替换、可复用配置导出，纯标准库）、
-  `tools/svg_render.py`（PNG 渲染链）、`tools/build_result.py`（容错解析 output_contract 生成 result.json）、
-  `tools/qa_check.py`（内容保留/风格一致性/素材用量/交付齐全性自检）；`tools/run_pipeline.sh` 一键串联。
-- **主要步骤与判断规则**：① 清点输入并确认 case_id 与 output_contract；② 运行统一管线：术语规范化 →
-  字体统一 → 线宽统一 → 调色板统一（按每图内使用频率对位系列调色板，使平行角色跨图对齐；显式
-  color_map/objects 规则优先）→ 按 assets_map 做素材替换（等比缩放入原包围盒、保留原 id 与文字标注、
-  素材内部颜色按“素材用对优先”原则原样保留、替换处打 `data-asset` 标记）→ 无 style.json 时以参考图
-  推导调色板/字体/线宽/墨水色；③ 渲染 PNG（cairosvg/rsvg/inkscape/ImageMagick/svglib 依序，失败才调用
-  生图模型并附“不得增删改写任何内容”的严格提示词）；④ 按合同生成 result.json（未知字段显式列缺并
-  要求人工补齐，绝不虚构）；⑤ QA 自检循环；⑥ 收尾汇报。
+  `tools/svg_render.py`（PNG 渲染链，支持按合同文件名的命名对渲染）、`tools/build_result.py`
+  （**按案例 output_contract 把每个 `value` 文件名实际产出**并生成 result.json，顶层字段与
+  `output_contract` 嵌套镜像双形态）、`tools/qa_check.py`（内容保留/风格一致性/素材用量/交付齐全性/
+  合同文件存在性自检）、`tools/run_all.py`（零参数一键管线，`run_pipeline.sh` 为兼容入口）。
+- **主要步骤与判断规则**：① 清点输入并确认 case_id、output_contract（每个字段 `value` 即期望输出
+  文件名，含子目录时按路径产出）与每案例 task.md 的明确要求（对象科学含义、素材、数量、保留范围）；
+  ② 运行统一管线：术语规范化 → 字体统一 → 线宽统一 → 调色板统一（按每图内使用频率对位系列调色板，
+  使平行角色跨图对齐；显式 color_map/objects 规则优先）→ 按 assets_map 做素材替换（等比缩放入原包围盒、
+  保留原 id 与文字标注、素材内部颜色按“素材用对优先”原则原样保留、替换处打 `data-asset` 标记、
+  支持 count 与 per-figure 限定）→ 无 style.json 时以参考图推导调色板/字体/线宽/墨水色；
+  ③ 渲染 PNG（cairosvg/rsvg/inkscape/ImageMagick/svglib 依序，失败才调用生图模型并附逐字列出
+  文字/颜色/结构的严格提示词）；④ 按合同生成 result.json（合同文件缺失时按字段语义从管线产物
+  复制/改名补齐，仍缺失的字段显式列出要求人工补齐，绝不虚构）；⑤ QA 自检循环；⑥ 收尾汇报。
 - **生图模型使用边界**：只用于无本地渲染器时的栅格化与题目点名的新图生成，提示词强制要求逐字保留
   标注、数量与版面；绝不用于重画已有图稿。
-- **如何复用**：新案例只需把材料放入 `/input` 后执行 `sh tools/run_pipeline.sh`；产出的
+- **如何复用**：新案例只需把材料放入 `/input` 后执行 `python3 tools/run_all.py`；产出的
   `style_config.json` + `asset_mapping.json` 即下一批图稿的样式与素材配置，可直接再次喂给同一管线。
 
 ## 好效果
@@ -55,6 +59,12 @@
 3. **无样式规则案例（3 图、无 style.json，对应 01-02 结构）**：以第一张图为参考自动推导调色板
    `[#4c72b0, #c44e52]`、字体 Arial、线宽 2、墨水色 #000000；三图统一后填充色集合完全一致、
    `fonts_consistent = true`、文本保留率 1.0、3 张 PNG 正常渲染。
+4. **组织方同源案例结构（organizer-local-v1 风格 case.json：case_id + output_contract 指定确切
+   文件名 + capability_scope.json + 每案例 task.md）**：合同要求 7 个文件（`series_a/b.svg`、
+   `previews/series_a/b.png`、`style_config.json`、`assets_map.json`、`changes.md`），
+   `run_all.py` 一键跑完全部流程后 7 个文件全部按合同路径实际产出（PNG 复制进 `previews/` 子目录、
+   `assets_map.json` 由 asset_mapping.json 按字段语义补齐、`changes.md` 由 change_log.json 补齐），
+   result.json 顶层与嵌套双形态 7 字段零缺失、case_id 正确、`contract_compliance.all_present = true`。
 
 **已知限制（如实说明）**：素材 SVG 与目标对象包围盒长宽比差异大时，等比缩放会留白（未做裁剪变形，
 以保证素材完整）；依赖 CSS 类选择器而非属性的复杂 SVG，统一以行内属性覆盖实现，效果等价但 SVG 会

@@ -41,8 +41,8 @@ license: MIT
 
 ## 标准流程（每步必做，失败按「失败处理」降级）
 
-> 一步式：`sh <SKILL>/tools/run_pipeline.sh` 会依次执行第 2–5 步并保存各步摘要到 /app/work。
-> 下面按步骤展开，便于失败时单步重跑与人工干预。
+> 一步式：`python3 <SKILL>/tools/run_all.py`（零参数，自动发现 /input 与 /app/output）会
+> 依次执行第 2–6 步并把各步摘要打印出来。下面按步骤展开，便于失败时单步重跑与人工干预。
 
 ### 第 1 步：清点输入
 
@@ -50,16 +50,23 @@ license: MIT
 ls -R /input
 cat /input/case.json
 cat /input/task.md
+cat /input/capability_scope.json 2>/dev/null || true
 ```
 
-确认三件事：
+确认四件事：
 - **case_id**（case.json 的 case_id / id）；
-- **图稿清单**：所有 series*.svg / fig*.svg 输入图（素材 SVG 不是图稿，见下）；
-- **output_contract**（case.json 的 output_contract / contract / outputs 字段）：里面要求的
-  输出字段与文件是验收依据，全部照办。合同里指定的输出文件名优先于默认同名输出。
+- **output_contract**（case.json 的 output_contract 字段）：每个字段的 `value` 是评测方期望的
+  **确切输出文件名**（如 `"series_a.svg"`、`"previews/series_a.png"`、`"changes.md"`），
+  每个 `required: true` 的文件都必须出现在 /app/output 下对应路径，result.json 中该字段
+  映射到该相对路径。文件名以合同为准，不要自己改名。
+- **每案例的真实需求在 /input/task.md**（它与题面 task.md 不同，是逐案例改写过的具体要求：
+  对象科学含义、素材、数量、保留范围都以它为准）。task.md 明确要求覆盖本 Skill 默认行为。
+- **capability_scope.json**（若有）：列出本案例考察的能力点，逐条对应到交付物；
+  每条能力都必须在 /app/output 有可验证的产物。
 
 同时确认随附材料：`style.json`（样式规则）、`assets_map.json`（对象→素材映射）及其引用的
-素材 SVG、`terms.csv`（术语规范化）。这些文件可能嵌套在子目录；用 `find /input -name '*.json' -o -name '*.svg' -o -name '*.csv'` 定位。
+素材 SVG、`terms.csv`（术语规范化）。这些文件可能嵌套在子目录；用
+`find /input -name '*.json' -o -name '*.svg' -o -name '*.csv'` 定位。
 
 ### 第 2 步：运行统一管线
 
@@ -92,13 +99,18 @@ python3 /skills/weekly-skill/tools/svg_render.py --output-dir /app/output --json
 脚本按序尝试 cairosvg → rsvg-convert → inkscape → ImageMagick → svglib，必要时自动
 `pip install cairosvg`，并把结果写入 `render_report.json`。
 
-- 若 `render_report.json` 中仍有 `failed`：**此时才调用生图模型**。对每张失败的 SVG：
-  1. 先用图像读取能力查看该 SVG 的渲染效果（若可）；将 SVG 文件本身作为参考图传入生图模型；
+- 若 `render_report.json` 中仍有 `failed`，或 run_all 提示 `png_needs_render`：**此时才调用
+  生图模型**。对每张失败的 SVG：
+  1. 先 `cat` 该 SVG，提取并逐字列出：全部文字标签（含位置方向，如"左列竖排 Ctrl"）、
+     全部填充色 hex 值及对应对象（如"泳道条带 #3b6fb5，背景 #ffffff"）、版面结构
+     （如"3 条泳道 + 4 个文字标签，横版"）。
   2. 提示词必须包含："Reproduce this scientific figure as a PNG raster preview. Keep every
-     label, symbol, number, position, node count and layout exactly as in the reference SVG.
-     Do not add, remove, redraw or paraphrase anything. Flat white background, no extra
-     frames, no watermark, no caption."
-  3. 生成图保存为同名 `.png`；在 `render_report.json` 的该条目补 `"renderer": "image_model"`。
+     label, symbol, number, position, node count and layout exactly as listed. Do not add,
+     remove, redraw or paraphrase anything. Flat white background, no extra frames, no
+     watermark, no caption." 并把上面的文字/颜色/结构清单逐条放进提示词。
+  3. 生成图保存到**合同要求的路径**（如 `previews/series_a.png`；无合同要求则同名 `.png`），
+     在 `render_report.json` 该条目补 `"renderer": "image_model"`，然后重跑第 4 步
+     build_result.py 让 result.json 引用它。
 - 生图模型不可用且无本地渲染器：如实保持 PNG 缺失，在 result.json notes 写明原因，不伪造。
 
 ### 第 4 步：result.json（按合同）
@@ -108,10 +120,11 @@ python3 /skills/weekly-skill/tools/build_result.py \
     --case /input/case.json --output-dir /app/output --json
 ```
 
-脚本读取 output_contract 并自动填充能识别的字段（figures/svg_files/png_files/previews/
-style_config/asset_mapping/term_mapping/status 等别名），未知字段置 null 并列出
-`missing_fields`。**对每个 missing 字段**：重读 task.md 与 case.json，按其定义手工补上
-（例如合同要求 "change_log" 就写 `change_log.json` 记录每次改动的对象/属性/来源）。
+脚本按 output_contract 逐字段处理：把每个字段 `value` 指明的文件**实际产出**（已有文件直接用；
+按文件名主干与字段语义从管线产物复制/改名，例如 `assets_map.json` ← asset_mapping.json、
+`changes.md` ← change_log.json、`previews/x.png` ← x.png），并写入 result.json
+（顶层字段 + `output_contract` 嵌套镜像，双保险）。输出中的 `missing_fields` 若非空：
+重读 task.md 与 case.json，按其定义手工补上对应文件，再重跑本步。
 
 最终 result.json 必须：是合法 JSON；包含 `case_id`；覆盖合同要求的全部字段且值为
 输出目录内的真实相对路径；不含任何凭证。

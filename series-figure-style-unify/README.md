@@ -18,18 +18,19 @@
 | 文件 | 作用 |
 |---|---|
 | `SKILL.md` | 入口（name/description YAML frontmatter + 完整操作流程） |
+| `tools/run_all.py` | 零参数一键管线：清点输入 → 统一 → 渲染 → 自检 → 按合同生成 result.json → 终检 |
 | `tools/unify_series.py` | 核心管线：样式提取、字体/线宽/调色板统一、术语规范化、素材替换、可复用配置导出（仅 Python 标准库） |
-| `tools/svg_render.py` | PNG 渲染链：cairosvg → rsvg-convert → inkscape → ImageMagick → svglib，必要时自动 pip 安装 |
-| `tools/build_result.py` | 依据 case.json 的 output_contract 生成 result.json（容错解析多种合同格式） |
-| `tools/qa_check.py` | 自检：内容保留、系列风格一致性、素材用量、交付物齐全性 |
-| `tools/run_pipeline.sh` | 一键串联以上四步 |
+| `tools/svg_render.py` | PNG 渲染链：cairosvg → rsvg-convert → inkscape → ImageMagick → svglib，必要时自动 pip 安装；支持按合同文件名的命名对渲染 |
+| `tools/build_result.py` | 按 case.json 的 output_contract 把每个 `value` 文件名实际产出并写入 result.json（顶层 + output_contract 嵌套双形态） |
+| `tools/qa_check.py` | 自检：内容保留、系列风格一致性、素材用量、交付物齐全性、合同文件存在性 |
+| `tools/run_pipeline.sh` | 兼容入口，委托 run_all.py |
 | `SUBMISSION.md` | 参赛说明（好任务/好作品/好效果） |
 | `GITHUB_URL.txt` | 作品公开链接 |
 
 ## 调用方式（平台测试时）
 
 ```sh
-sh /skills/weekly-skill/tools/run_pipeline.sh
+python3 /skills/weekly-skill/tools/run_all.py
 ```
 
 或按 `SKILL.md` 的标准流程分步执行四个脚本。输入在 `/input`（case.json、task.md 与图稿材料），
@@ -44,17 +45,17 @@ sh /skills/weekly-skill/tools/run_pipeline.sh
 - `assets_map.json`：对象 → 素材 SVG 映射（可缺省）
 - `terms.csv`：术语规范化两列表（可缺省）
 
-输出（`/app/output`）：
+输出（`/app/output`，文件名以 case.json 的 output_contract `value` 为准）：
 
-- 统一后的系列 SVG（默认与原图同名）
-- PNG 预览（`<名>.png`，渲染可用时）
+- 统一后的系列 SVG（合同文件名，通常与原图同名）
+- PNG 预览（合同路径，如 `previews/<名>.png`；渲染可用时）
 - `style_config.json`：可复用样式配置（字体/调色板/线宽/对象规则/颜色映射）
 - `asset_mapping.json`：对象→素材对应关系及每图替换数量
 - `term_mapping.json`：术语映射
 - `content_model.json`：每图内容清单（元素计数与文字逐字清单，用于核对内容保留）
 - `change_log.json`：每图改动记录（操作类型与数量）
-- `result.json`：含 case_id 并满足 output_contract（扁平字段 + output_contract 嵌套镜像双形态）
-- `qa_report.json` / `verification.json`：自检（内容保留/风格一致/素材用量/交付齐全性）
+- `result.json`：含 case_id 并满足 output_contract（顶层字段 + output_contract 嵌套镜像双形态）
+- `qa_report.json` / `verification.json`：自检（内容保留/风格一致/素材用量/交付齐全性/合同文件存在性）
 - `render_report.json`：渲染记录
 
 ## 适用与限制

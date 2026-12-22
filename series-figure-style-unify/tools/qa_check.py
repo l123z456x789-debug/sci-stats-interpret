@@ -177,6 +177,54 @@ def main():
         "verification_exists": os.path.isfile(os.path.join(out, "verification.json")),
         "change_log_exists": os.path.isfile(os.path.join(out, "change_log.json")),
     }
+
+    # E contract compliance: every output_contract "value" file must exist
+    contract = {}
+    case_obj = {}
+    case_path = os.path.join(inp, "case.json")
+    if os.path.isfile(case_path):
+        try:
+            with open(case_path, "r", encoding="utf-8-sig") as f:
+                case_obj = json.load(f)
+        except Exception:
+            pass
+    for key in ("output_contract", "contract", "expected_outputs", "deliverables"):
+        if case_obj.get(key) is not None:
+            contract = case_obj.get(key)
+            break
+    contract_check = {"fields": [], "all_present": True}
+    FN_EXTS = {".svg", ".png", ".jpg", ".jpeg", ".pdf", ".json", ".md", ".txt",
+               ".csv", ".yaml", ".yml", ".sh", ".py", ".html"}
+    def is_fname(v):
+        if not isinstance(v, str) or not v:
+            return False
+        low = v.lower()
+        if any(low.endswith(e) for e in FN_EXTS):
+            return True
+        return all(("a" <= c <= "z") or ("A" <= c <= "Z") or ("0" <= c <= "9")
+                   or c in "._/-" for c in v) and len(v) >= 2
+    if isinstance(contract, dict):
+        items = contract.get("fields") if isinstance(contract.get("fields"), dict) else contract
+        if isinstance(items, dict):
+            for name, spec in items.items():
+                if isinstance(spec, str):
+                    values = [spec]
+                elif isinstance(spec, dict):
+                    v = spec.get("value") or spec.get("path") or spec.get("default")
+                    values = [v] if isinstance(v, str) else (v if isinstance(v, list) else [])
+                else:
+                    continue
+                values = [x for x in values if is_fname(x)]
+                if not values:
+                    continue  # descriptive spec, not a filename; nothing to check here
+                present = [x for x in values if os.path.isfile(os.path.join(out, str(x)))]
+                contract_check["fields"].append(
+                    {"field": name, "values": values, "present": present,
+                     "ok": len(present) == len(values)})
+                if not present:
+                    contract_check["all_present"] = False
+    report["contract_compliance"] = contract_check
+
     with open(os.path.join(out, "qa_report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     # verification.json: alias used by some output contracts

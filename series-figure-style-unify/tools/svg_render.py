@@ -149,20 +149,49 @@ def main():
     ap.add_argument("--output-dir", required=True)
     ap.add_argument("--scale", type=float, default=2.0)
     ap.add_argument("--min-width", type=int, default=1600)
+    ap.add_argument("--pairs", default=None,
+                    help='JSON {"png_name": "svg_name"} render named pairs '
+                         'into exact contract filenames')
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     out = os.path.abspath(args.output_dir)
-    svgs = sorted([f for f in os.listdir(out) if f.lower().endswith(".svg")])
     report = {"rendered": {}, "failed": [], "renderer": None}
-    for svg in svgs:
-        png = os.path.splitext(svg)[0] + ".png"
-        method = render_one(os.path.join(out, svg), os.path.join(out, png),
-                            args.scale, args.min_width)
-        if method:
-            report["rendered"][svg] = {"png": png, "renderer": method}
-            report["renderer"] = method
-        else:
-            report["failed"].append(svg)
+
+    if args.pairs:
+        pairs = {}
+        try:
+            pairs = json.loads(args.pairs)
+        except Exception:
+            pass
+        for png, svg in pairs.items():
+            src = os.path.join(out, svg)
+            dst = os.path.join(out, png)
+            if not os.path.isfile(src):
+                src = os.path.join(out, os.path.basename(svg))
+            d = os.path.dirname(dst)
+            if d and not os.path.isdir(d):
+                os.makedirs(d, exist_ok=True)
+            if not os.path.isfile(src):
+                report["failed"].append("%s (missing %s)" % (png, svg))
+                continue
+            method = render_one(src, dst, args.scale, args.min_width)
+            if method:
+                report["rendered"][png] = {"png": png, "renderer": method}
+                report["renderer"] = method
+            else:
+                report["failed"].append(png)
+    else:
+        svgs = sorted([f for f in os.listdir(out) if f.lower().endswith(".svg")])
+        for svg in svgs:
+            png = os.path.splitext(svg)[0] + ".png"
+            method = render_one(os.path.join(out, svg), os.path.join(out, png),
+                                args.scale, args.min_width)
+            if method:
+                report["rendered"][svg] = {"png": png, "renderer": method}
+                report["renderer"] = method
+            else:
+                report["failed"].append(svg)
+
     with open(os.path.join(out, "render_report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     if args.json:
