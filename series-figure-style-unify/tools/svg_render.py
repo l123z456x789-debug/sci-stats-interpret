@@ -102,6 +102,19 @@ def try_svglib(svg, png):
         return False
 
 
+def try_raster_fallback(svg, png, width, height):
+    """Pure-stdlib rasteriser: always available, guaranteed last resort."""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, here)
+        import raster_fallback as rf  # noqa
+        scale = max(width / max(svg_size(svg)[0], 1e-6), 1.0)
+        rf.render(svg, png, scale=scale, min_width=width, max_side=2800)
+        return True
+    except Exception:
+        return False
+
+
 def pip_install(pkg):
     try:
         r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", pkg],
@@ -121,6 +134,7 @@ def render_one(svg, png, scale, min_width):
         ("inkscape", lambda: try_inkscape(svg, png, width, height)),
         ("imagemagick", lambda: try_imagemagick(svg, png, width, height)),
         ("svglib", lambda: try_svglib(svg, png)),
+        ("raster_fallback", lambda: try_raster_fallback(svg, png, width, height)),
     ]
     for name, fn in methods:
         try:

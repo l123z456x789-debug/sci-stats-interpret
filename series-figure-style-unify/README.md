@@ -20,7 +20,8 @@
 | `SKILL.md` | 入口（name/description YAML frontmatter + 完整操作流程） |
 | `tools/run_all.py` | 零参数一键管线：清点输入 → 统一 → 渲染 → 自检 → 按合同生成 result.json → 终检 |
 | `tools/unify_series.py` | 核心管线：样式提取、字体/线宽/调色板统一、术语规范化、素材替换、可复用配置导出（仅 Python 标准库） |
-| `tools/svg_render.py` | PNG 渲染链：cairosvg → rsvg-convert → inkscape → ImageMagick → svglib，必要时自动 pip 安装；支持按合同文件名的命名对渲染 |
+| `tools/svg_render.py` | PNG 渲染链：cairosvg → rsvg-convert → inkscape → ImageMagick → svglib → 纯标准库栅格器（任何环境必出 PNG），必要时自动 pip 安装；支持按合同文件名的命名对渲染 |
+| `tools/raster_fallback.py` | 纯标准库 SVG 栅格器（矩形/圆/椭圆/折线/路径/5×7 位图字体文字，zlib 写 PNG），渲染链的最后兜底 |
 | `tools/build_result.py` | 按 case.json 的 output_contract 把每个 `value` 文件名实际产出并写入 result.json（顶层 + output_contract 嵌套双形态） |
 | `tools/qa_check.py` | 自检：内容保留、系列风格一致性、素材用量、交付物齐全性、合同文件存在性 |
 | `tools/run_pipeline.sh` | 兼容入口，委托 run_all.py |

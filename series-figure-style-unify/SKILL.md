@@ -12,6 +12,19 @@ license: MIT
 
 # 系列图素材与风格统一（G01）
 
+## 必做清单（先照做，再看后文细节）
+
+1. `ls -R /input && cat /input/case.json && cat /input/task.md`，记下 case_id 与
+   output_contract 里每个字段的 `value` 文件名（这些文件必须出现在 /app/output）。
+2. 运行一步管线（一条命令完成统一/渲染/自检/result.json）：
+   ```bash
+   python3 /skills/weekly-skill/tools/run_all.py || python /skills/weekly-skill/tools/run_all.py
+   ```
+3. 看输出末行 `RESULT:`。`missing=[]` 则交付完成。若 missing 里有 `.png` 类字段：
+   用生图模型按第 3 步的降级说明补 PNG，再重跑第 4 步 build_result.py。
+4. 最后 `cat /app/output/result.json` 确认：有 case_id、合同字段全为非 null、
+   值指向的文件确实存在。然后结束，不要做任何未要求的多余修改。
+
 本 Skill 把「把一组图稿统一成同一套画法/配色/字体，并复用给定素材」变成可执行的确定性流程。
 评分点四条，按优先级处理：**指定对象和素材用对 > 风格统一 > 内容保留 > 交付合规**。
 
@@ -96,8 +109,9 @@ python3 /skills/weekly-skill/tools/unify_series.py \
 python3 /skills/weekly-skill/tools/svg_render.py --output-dir /app/output --json
 ```
 
-脚本按序尝试 cairosvg → rsvg-convert → inkscape → ImageMagick → svglib，必要时自动
-`pip install cairosvg`，并把结果写入 `render_report.json`。
+脚本按序尝试 cairosvg → rsvg-convert → inkscape → ImageMagick → svglib → **纯标准库栅格器
+raster_fallback.py（任何环境都能出 PNG）**，必要时自动 `pip install cairosvg`，并把结果写入
+`render_report.json`。有了纯标准库兜底，PNG 几乎总能产出；只有当 SVG 无法解析时才会失败。
 
 - 若 `render_report.json` 中仍有 `failed`，或 run_all 提示 `png_needs_render`：**此时才调用
   生图模型**。对每张失败的 SVG：
