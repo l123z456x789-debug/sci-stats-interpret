@@ -1,0 +1,61 @@
+[
+  {
+    "table": "measurements.csv",
+    "kind": "row_removed",
+    "record_id": "86",
+    "reason": "exact_duplicate",
+    "kept_record_id": "7"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "row_removed",
+    "record_id": "87",
+    "reason": "exact_duplicate",
+    "kept_record_id": "2"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "anomaly_retained",
+    "record_id": "17",
+    "field": "X1",
+    "value": "20.0",
+    "flag": "above_physical_hi",
+    "decision": "retain_with_flag"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "anomaly_retained",
+    "record_id": "52",
+    "field": "X2",
+    "value": "6.7209",
+    "flag": "iqr_candidate_high",
+    "decision": "retain_with_flag"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "anomaly_retained",
+    "record_id": "59",
+    "field": "X2",
+    "value": "7.5977",
+    "flag": "iqr_candidate_high",
+    "decision": "retain_with_flag"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "anomaly_retained",
+    "record_id": "62",
+    "field": "X2",
+    "value": "7.4637",
+    "flag": "iqr_candidate_high",
+    "decision": "retain_with_flag"
+  },
+  {
+    "table": "measurements.csv",
+    "kind": "anomaly_retained",
+    "record_id": "85",
+    "field": "X2",
+    "value": "8.0729",
+    "flag": "iqr_candidate_high",
+    "decision": "retain_with_flag"
+  }
+]

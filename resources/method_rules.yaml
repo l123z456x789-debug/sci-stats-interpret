@@ -1,0 +1,57 @@
+# sci-stats-interpret 方法配置模板（YAML）
+# 用于外置统计口径；案例工单/数据字典优先于本模板。未授权不得填补或剔除。
+
+version: "1.3"
+alpha: 0.05
+confidence_level: 0.95
+
+cleaning:
+  missing_tokens: ["", "NA", "-999"]
+  not_detected_tokens: ["ND", "未检出"]
+  below_lod_tokens: ["<LOD", "BLQ"]
+  imputation: null
+  outlier_policy: "flag_only"
+  exact_duplicate_policy: "keep_first"
+  keyed_duplicate_policy: "most_complete_then_first"
+  require_true_key_for_near_duplicates: true
+
+independent_two_groups:
+  small_sample_threshold: 30
+  normality_test: "shapiro_wilk"
+  variance_test: "levene_median"
+  nonparametric_condition: "min_n<30 and any_shapiro_p<alpha"
+  parametric_equal_variance_condition: "all_shapiro_p>=alpha and levene_p>=alpha"
+  primary_effect: "hedges_g_with_normal_approx_ci"
+  nonparametric_effect: "rank_biserial_with_u_normal_approx_ci"
+  mean_difference_ci: "student_or_welch"
+
+multi_groups:
+  classical: "one_way_anova + tukey_hsd + eta_squared_noncentral_f_ci"
+  heteroscedastic: "welch_anova + games_howell"
+  nonparametric: "kruskal_wallis + dunn_holm + epsilon_squared_bootstrap_ci"
+  bootstrap_B: 400
+  bootstrap_seed: 20261222
+
+paired:
+  require_pair_key: true
+  nonparametric_condition: "n<30 and shapiro_of_differences_p<alpha"
+  effect: "cohen_dz_with_normal_approx_ci"
+  mean_difference: "after_minus_before"
+
+correlation:
+  report_both: ["pearson", "spearman"]
+  pearson_ci: "fisher_z"
+  spearman_ci: "fisher_z_approx"
+  primary: "pearson_if_both_normal_else_spearman"
+  multiplicity: "holm_across_family_separately_for_pearson_and_spearman"
+
+regression:
+  simple_ols_for_continuous_outcome: true
+  multivariate_only_when_requested: true
+  coefficient_ci: "student_t"
+  diagnostics: ["residual_shapiro", "vif", "r_squared", "adjusted_r_squared"]
+  multiplicity: "holm_across_non_intercept_predictors"
+
+reporting:
+  forbidden_claims: ["证明有效", "证明无效", "相关即因果"]
+  required: ["n", "statistic", "df", "exact_p", "effect_size", "ci95", "assumptions", "limitations"]

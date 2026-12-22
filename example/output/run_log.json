@@ -1,0 +1,29 @@
+{
+  "case_id": "demo-synthetic-stats-001",
+  "files": [
+    "example\\input\\measurements.csv"
+  ],
+  "notes": [],
+  "input_sha256": {
+    "example\\input\\measurements.csv": "6ef664b33b6f291e7836561d14ad518efe1ac87cdbcfc7950141d3aa00164cbc"
+  },
+  "input_snapshots": {
+    "example\\input\\measurements.csv": "raw\\measurements.csv"
+  },
+  "code": {
+    "stat_analysis.py": {
+      "path": "code\\stat_analysis.py",
+      "sha256": "a2aa17c1b5da429f890e8b54e9952ea0611ef83bfba16370557fe4b97bf83b36"
+    },
+    "inference.py": {
+      "path": "code\\inference.py",
+      "sha256": "d8816a73f1df940e30c01298774bc92eccb12806b4c723623c7d840c0a311317"
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib_available": true
+  }
+}

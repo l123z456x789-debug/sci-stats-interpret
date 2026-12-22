@@ -1,0 +1,1753 @@
+{
+  "case_id": "demo-synthetic-stats-001",
+  "status": "completed",
+  "output_contract": {
+    "cleaned_table": {
+      "measurements.csv": "cleaned\\measurements.csv.csv"
+    },
+    "descriptive_statistics": {
+      "measurements.csv": {
+        "X1": {
+          "n": 83,
+          "unit": "mg/L",
+          "mean": 1.2504686746987952,
+          "median": 0.8353,
+          "sd_sample": 2.3514004686842926,
+          "q1": 0.31445,
+          "q3": 1.8887,
+          "iqr": 1.5742500000000001,
+          "min": -1.02,
+          "max": 20.0,
+          "skewness": 6.311796427783507,
+          "normality_shapiro": {
+            "w": 0.48575491260372755,
+            "p": 1.4962915218451198e-15,
+            "status": "tested"
+          },
+          "se_mean": 0.2580997323845424,
+          "mean_ci95": {
+            "lower": 0.7370260874742419,
+            "upper": 1.7639112619233486,
+            "level": 0.95,
+            "method": "Student_t",
+            "df": 82
+          }
+        },
+        "X2": {
+          "n": 82,
+          "unit": "μg/mL",
+          "mean": 2.638037804878049,
+          "median": 2.2704500000000003,
+          "sd_sample": 1.5602689960894836,
+          "q1": 1.7386,
+          "q3": 3.32335,
+          "iqr": 1.58475,
+          "min": 0.59,
+          "max": 8.0729,
+          "skewness": 1.4749441726708181,
+          "normality_shapiro": {
+            "w": 0.8781921995498201,
+            "p": 1.276322072787919e-06,
+            "status": "tested"
+          },
+          "se_mean": 0.17230288632543042,
+          "mean_ci95": {
+            "lower": 2.2952091084641904,
+            "upper": 2.9808665012919073,
+            "level": 0.95,
+            "method": "Student_t",
+            "df": 81
+          }
+        }
+      }
+    },
+    "inferential_statistics": {
+      "measurements.csv": {
+        "group_comparisons": {
+          "X1": {
+            "design": "independent_multi_groups",
+            "labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "descriptive": {
+              "A": {
+                "n": 27,
+                "unit": "mg/L",
+                "mean": 0.7030111111111111,
+                "median": -0.0118,
+                "sd_sample": 3.8848964464303526,
+                "q1": -0.31135,
+                "q3": 0.36029999999999995,
+                "iqr": 0.67165,
+                "min": -1.02,
+                "max": 20.0,
+                "skewness": 5.073527425762401,
+                "normality_shapiro": {
+                  "w": 0.2948116985964217,
+                  "p": 2.3694011094407476e-10,
+                  "status": "tested"
+                },
+                "se_mean": 0.7476486697067949,
+                "mean_ci95": {
+                  "lower": -0.8338027392333881,
+                  "upper": 2.2398249614556103,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 26
+                }
+              },
+              "B": {
+                "n": 28,
+                "unit": "mg/L",
+                "mean": 0.9953785714285713,
+                "median": 0.88985,
+                "sd_sample": 0.7683835227556146,
+                "q1": 0.43235,
+                "q3": 1.4814500000000002,
+                "iqr": 1.0491000000000001,
+                "min": -0.3924,
+                "max": 3.1397,
+                "skewness": 0.6433545138624873,
+                "normality_shapiro": {
+                  "w": 0.9699222427030593,
+                  "p": 0.5785016767264435,
+                  "status": "tested"
+                },
+                "se_mean": 0.1452108366236497,
+                "mean_ci95": {
+                  "lower": 0.697430545520534,
+                  "upper": 1.2933265973366086,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 27
+                }
+              },
+              "C": {
+                "n": 28,
+                "unit": "mg/L",
+                "mean": 2.033464285714286,
+                "median": 2.06335,
+                "sd_sample": 0.815597100613471,
+                "q1": 1.568375,
+                "q3": 2.369075,
+                "iqr": 0.8007,
+                "min": 0.4969,
+                "max": 4.0335,
+                "skewness": 0.2951810599895269,
+                "normality_shapiro": {
+                  "w": 0.9786970463336616,
+                  "p": 0.8181247568629643,
+                  "status": "tested"
+                },
+                "se_mean": 0.15413336416061213,
+                "mean_ci95": {
+                  "lower": 1.7172087455217735,
+                  "upper": 2.3497198259067984,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 27
+                }
+              }
+            },
+            "assumptions": {
+              "shapiro_by_group": {
+                "A": {
+                  "w": 0.2948116985964217,
+                  "p": 2.3694011094407476e-10,
+                  "status": "tested"
+                },
+                "B": {
+                  "w": 0.9699222427030593,
+                  "p": 0.5785016767264435,
+                  "status": "tested"
+                },
+                "C": {
+                  "w": 0.9786970463336616,
+                  "p": 0.8181247568629643,
+                  "status": "tested"
+                }
+              },
+              "levene_median": {
+                "w": 0.5432822282554343,
+                "p": 0.5829663262715883
+              }
+            },
+            "primary_test": {
+              "method": "Kruskal-Wallis",
+              "statistic_h": 47.40987999158397,
+              "df": 2,
+              "p": 5.0707869734362007e-11,
+              "p_holm_across_features": 1.0141573946872401e-10
+            },
+            "effect_size": {
+              "name": "epsilon_squared",
+              "estimate": 0.5676234998947997,
+              "lower": 0.3838428286816594,
+              "upper": 0.7159428459606434,
+              "level": 0.95,
+              "method": "percentile_group_bootstrap",
+              "bootstrap_B": 400,
+              "bootstrap_seed": 20261222,
+              "negative_values_truncated_to_zero": true
+            },
+            "posthoc": {
+              "method": "Dunn_with_Holm",
+              "comparisons": [
+                {
+                  "pair": [
+                    "A",
+                    "B"
+                  ],
+                  "z": -3.5508278454786164,
+                  "p_uncorrected": 0.00038402151950934214,
+                  "p_holm": 0.0007680430390186843,
+                  "reject_0.05": true,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.7195767195767195,
+                    "lower": -1.0,
+                    "upper": -0.4115980919434578,
+                    "se": 0.15713484026367722,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 106.0,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                },
+                {
+                  "pair": [
+                    "A",
+                    "C"
+                  ],
+                  "z": -6.885279503381441,
+                  "p_uncorrected": 5.767418280834746e-12,
+                  "p_holm": 1.730225484250424e-11,
+                  "reject_0.05": true,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.9153439153439153,
+                    "lower": -1.0,
+                    "upper": -0.6073652877106537,
+                    "se": 0.15713484026367722,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 32.0,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                },
+                {
+                  "pair": [
+                    "B",
+                    "C"
+                  ],
+                  "z": -3.3651845809234855,
+                  "p_uncorrected": 0.0007649246906775248,
+                  "p_holm": 0.0007680430390186843,
+                  "reject_0.05": true,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.6798469387755102,
+                    "lower": -0.9849590441752971,
+                    "upper": -0.3747348333757232,
+                    "se": 0.1556723020455847,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 125.5,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                }
+              ]
+            },
+            "decision_rule": "min group n<30 and at least one Shapiro–Wilk p<alpha -> Kruskal–Wallis",
+            "alpha": 0.05,
+            "feature": "X1",
+            "unit": "mg/L"
+          },
+          "X2": {
+            "design": "independent_multi_groups",
+            "labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "descriptive": {
+              "A": {
+                "n": 26,
+                "unit": "μg/mL",
+                "mean": 1.7297384615384612,
+                "median": 1.82955,
+                "sd_sample": 0.7929752586692339,
+                "q1": 1.0995249999999999,
+                "q3": 2.155425,
+                "iqr": 1.0559000000000003,
+                "min": 0.59,
+                "max": 3.2553,
+                "skewness": 0.36887060235008945,
+                "normality_shapiro": {
+                  "w": 0.9421662278409937,
+                  "p": 0.15129645551956517,
+                  "status": "tested"
+                },
+                "se_mean": 0.15551524299041192,
+                "mean_ci95": {
+                  "lower": 1.4094488230589108,
+                  "upper": 2.050028100018012,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 25
+                }
+              },
+              "B": {
+                "n": 28,
+                "unit": "μg/mL",
+                "mean": 2.659060714285714,
+                "median": 2.613,
+                "sd_sample": 1.4247045355387398,
+                "q1": 1.71275,
+                "q3": 3.381225,
+                "iqr": 1.6684750000000002,
+                "min": 0.7603,
+                "max": 6.7209,
+                "skewness": 0.9067361404043746,
+                "normality_shapiro": {
+                  "w": 0.9236611998940116,
+                  "p": 0.042757963738257486,
+                  "status": "tested"
+                },
+                "se_mean": 0.2692438494843778,
+                "mean_ci95": {
+                  "lower": 2.106617967539043,
+                  "upper": 3.2115034610323847,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 27
+                }
+              },
+              "C": {
+                "n": 28,
+                "unit": "μg/mL",
+                "mean": 3.460435714285715,
+                "median": 2.94825,
+                "sd_sample": 1.78745787916481,
+                "q1": 2.25535,
+                "q3": 4.1514,
+                "iqr": 1.8960499999999998,
+                "min": 1.5138,
+                "max": 8.0729,
+                "skewness": 1.4191544312462325,
+                "normality_shapiro": {
+                  "w": 0.8403764126734794,
+                  "p": 0.0006013803606558283,
+                  "status": "tested"
+                },
+                "se_mean": 0.33779778766235913,
+                "mean_ci95": {
+                  "lower": 2.7673319051605594,
+                  "upper": 4.1535395234108705,
+                  "level": 0.95,
+                  "method": "Student_t",
+                  "df": 27
+                }
+              }
+            },
+            "assumptions": {
+              "shapiro_by_group": {
+                "A": {
+                  "w": 0.9421662278409937,
+                  "p": 0.15129645551956517,
+                  "status": "tested"
+                },
+                "B": {
+                  "w": 0.9236611998940116,
+                  "p": 0.042757963738257486,
+                  "status": "tested"
+                },
+                "C": {
+                  "w": 0.8403764126734794,
+                  "p": 0.0006013803606558283,
+                  "status": "tested"
+                }
+              },
+              "levene_median": {
+                "w": 3.193711035942744,
+                "p": 0.04636721139500374
+              }
+            },
+            "primary_test": {
+              "method": "Kruskal-Wallis",
+              "statistic_h": 18.11376677979672,
+              "df": 2,
+              "p": 0.00011658576332704252,
+              "p_holm_across_features": 0.00011658576332704252
+            },
+            "effect_size": {
+              "name": "epsilon_squared",
+              "estimate": 0.2039717313898319,
+              "lower": 0.0982453805388484,
+              "upper": 0.381168256881388,
+              "level": 0.95,
+              "method": "percentile_group_bootstrap",
+              "bootstrap_B": 400,
+              "bootstrap_seed": 20261222,
+              "negative_values_truncated_to_zero": true
+            },
+            "posthoc": {
+              "method": "Dunn_with_Holm",
+              "comparisons": [
+                {
+                  "pair": [
+                    "A",
+                    "B"
+                  ],
+                  "z": -2.5947114554631563,
+                  "p_uncorrected": 0.009467035923953112,
+                  "p_holm": 0.018934071847906225,
+                  "reject_0.05": true,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.4010989010989011,
+                    "lower": -0.7121295015290311,
+                    "upper": -0.09006830066877114,
+                    "se": 0.15869199785480737,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 218.0,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                },
+                {
+                  "pair": [
+                    "A",
+                    "C"
+                  ],
+                  "z": -4.230065835081707,
+                  "p_uncorrected": 2.336229296889037e-05,
+                  "p_holm": 7.008687890667111e-05,
+                  "reject_0.05": true,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.6785714285714286,
+                    "lower": -0.9896020290015586,
+                    "upper": -0.3675408281412986,
+                    "se": 0.15869199785480737,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 117.0,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                },
+                {
+                  "pair": [
+                    "B",
+                    "C"
+                  ],
+                  "z": -1.666506786056881,
+                  "p_uncorrected": 0.09561251771511627,
+                  "p_holm": 0.09561251771511627,
+                  "reject_0.05": false,
+                  "rank_biserial_first_minus_second": {
+                    "estimate": -0.25,
+                    "lower": -0.5551173193424789,
+                    "upper": 0.05511731934247888,
+                    "se": 0.15567496226930974,
+                    "level": 0.95,
+                    "method": "rank_biserial_U_normal_approx",
+                    "name": "rank_biserial",
+                    "u_x": 294.0,
+                    "direction": "positive_means_x_stochastically_greater_than_y"
+                  }
+                }
+              ]
+            },
+            "decision_rule": "min group n<30 and at least one Shapiro–Wilk p<alpha -> Kruskal–Wallis",
+            "alpha": 0.05,
+            "feature": "X2",
+            "unit": "μg/mL"
+          }
+        },
+        "correlations": {},
+        "regressions": {}
+      }
+    },
+    "effect_sizes": {
+      "measurements.csv": {
+        "omnibus": {
+          "X1": {
+            "name": "epsilon_squared",
+            "estimate": 0.5676234998947997,
+            "lower": 0.3838428286816594,
+            "upper": 0.7159428459606434,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          },
+          "X2": {
+            "name": "epsilon_squared",
+            "estimate": 0.2039717313898319,
+            "lower": 0.0982453805388484,
+            "upper": 0.381168256881388,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          }
+        },
+        "pairwise": {
+          "X1": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "z": -3.5508278454786164,
+              "p_uncorrected": 0.00038402151950934214,
+              "p_holm": 0.0007680430390186843,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.7195767195767195,
+                "lower": -1.0,
+                "upper": -0.4115980919434578,
+                "se": 0.15713484026367722,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 106.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "z": -6.885279503381441,
+              "p_uncorrected": 5.767418280834746e-12,
+              "p_holm": 1.730225484250424e-11,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.9153439153439153,
+                "lower": -1.0,
+                "upper": -0.6073652877106537,
+                "se": 0.15713484026367722,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 32.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "z": -3.3651845809234855,
+              "p_uncorrected": 0.0007649246906775248,
+              "p_holm": 0.0007680430390186843,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.6798469387755102,
+                "lower": -0.9849590441752971,
+                "upper": -0.3747348333757232,
+                "se": 0.1556723020455847,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 125.5,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            }
+          ],
+          "X2": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "z": -2.5947114554631563,
+              "p_uncorrected": 0.009467035923953112,
+              "p_holm": 0.018934071847906225,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.4010989010989011,
+                "lower": -0.7121295015290311,
+                "upper": -0.09006830066877114,
+                "se": 0.15869199785480737,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 218.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "z": -4.230065835081707,
+              "p_uncorrected": 2.336229296889037e-05,
+              "p_holm": 7.008687890667111e-05,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.6785714285714286,
+                "lower": -0.9896020290015586,
+                "upper": -0.3675408281412986,
+                "se": 0.15869199785480737,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 117.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "z": -1.666506786056881,
+              "p_uncorrected": 0.09561251771511627,
+              "p_holm": 0.09561251771511627,
+              "reject_0.05": false,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.25,
+                "lower": -0.5551173193424789,
+                "upper": 0.05511731934247888,
+                "se": 0.15567496226930974,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 294.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            }
+          ]
+        },
+        "correlations": {}
+      }
+    },
+    "confidence_intervals": {
+      "measurements.csv": {
+        "mean_ci95": {
+          "X1": {
+            "lower": 0.7370260874742419,
+            "upper": 1.7639112619233486,
+            "level": 0.95,
+            "method": "Student_t",
+            "df": 82
+          },
+          "X2": {
+            "lower": 2.2952091084641904,
+            "upper": 2.9808665012919073,
+            "level": 0.95,
+            "method": "Student_t",
+            "df": 81
+          }
+        },
+        "comparison_effects": {
+          "X1": {
+            "name": "epsilon_squared",
+            "estimate": 0.5676234998947997,
+            "lower": 0.3838428286816594,
+            "upper": 0.7159428459606434,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          },
+          "X2": {
+            "name": "epsilon_squared",
+            "estimate": 0.2039717313898319,
+            "lower": 0.0982453805388484,
+            "upper": 0.381168256881388,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          }
+        },
+        "mean_differences": {
+          "X1": null,
+          "X2": null
+        },
+        "posthoc": {
+          "X1": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "z": -3.5508278454786164,
+              "p_uncorrected": 0.00038402151950934214,
+              "p_holm": 0.0007680430390186843,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.7195767195767195,
+                "lower": -1.0,
+                "upper": -0.4115980919434578,
+                "se": 0.15713484026367722,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 106.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "z": -6.885279503381441,
+              "p_uncorrected": 5.767418280834746e-12,
+              "p_holm": 1.730225484250424e-11,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.9153439153439153,
+                "lower": -1.0,
+                "upper": -0.6073652877106537,
+                "se": 0.15713484026367722,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 32.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "z": -3.3651845809234855,
+              "p_uncorrected": 0.0007649246906775248,
+              "p_holm": 0.0007680430390186843,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.6798469387755102,
+                "lower": -0.9849590441752971,
+                "upper": -0.3747348333757232,
+                "se": 0.1556723020455847,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 125.5,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            }
+          ],
+          "X2": [
+            {
+              "pair": [
+                "A",
+                "B"
+              ],
+              "z": -2.5947114554631563,
+              "p_uncorrected": 0.009467035923953112,
+              "p_holm": 0.018934071847906225,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.4010989010989011,
+                "lower": -0.7121295015290311,
+                "upper": -0.09006830066877114,
+                "se": 0.15869199785480737,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 218.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "A",
+                "C"
+              ],
+              "z": -4.230065835081707,
+              "p_uncorrected": 2.336229296889037e-05,
+              "p_holm": 7.008687890667111e-05,
+              "reject_0.05": true,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.6785714285714286,
+                "lower": -0.9896020290015586,
+                "upper": -0.3675408281412986,
+                "se": 0.15869199785480737,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 117.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            },
+            {
+              "pair": [
+                "B",
+                "C"
+              ],
+              "z": -1.666506786056881,
+              "p_uncorrected": 0.09561251771511627,
+              "p_holm": 0.09561251771511627,
+              "reject_0.05": false,
+              "rank_biserial_first_minus_second": {
+                "estimate": -0.25,
+                "lower": -0.5551173193424789,
+                "upper": 0.05511731934247888,
+                "se": 0.15567496226930974,
+                "level": 0.95,
+                "method": "rank_biserial_U_normal_approx",
+                "name": "rank_biserial",
+                "u_x": 294.0,
+                "direction": "positive_means_x_stochastically_greater_than_y"
+              }
+            }
+          ]
+        },
+        "correlations": {},
+        "regressions": {}
+      }
+    },
+    "interpretation": {
+      "measurements.csv": [
+        "数据口径：原始 86 行，纳入 84 行；精确重复 2 行、主键重复 0 行已记录；缺失不填补，5 条异常仅标记并保留。",
+        "X1：Kruskal-Wallis，p=5.071e-11；跨字段 Holm p=1.014e-10，epsilon_squared=0.5676（95%CI 0.3838～0.7159，percentile_group_bootstrap）；统计上差异有统计学意义（α=0.05）。关联结果不作因果解释；区间反映估计不确定性，不是个体观测范围。",
+        "X2：Kruskal-Wallis，p=0.0001166；跨字段 Holm p=0.0001166，epsilon_squared=0.204（95%CI 0.09825～0.3812，percentile_group_bootstrap）；统计上差异有统计学意义（α=0.05）。关联结果不作因果解释；区间反映估计不确定性，不是个体观测范围。"
+      ]
+    },
+    "charts": [],
+    "report": "report.md"
+  },
+  "artifacts": {
+    "cleaned_tables": {
+      "measurements.csv": "cleaned\\measurements.csv.csv"
+    },
+    "results": "results.json",
+    "report": "report.md",
+    "charts": [],
+    "change_records": "change_records.json",
+    "run_log": "run_log.json",
+    "code": {
+      "stat_analysis.py": {
+        "path": "code\\stat_analysis.py",
+        "sha256": "a2aa17c1b5da429f890e8b54e9952ea0611ef83bfba16370557fe4b97bf83b36"
+      },
+      "inference.py": {
+        "path": "code\\inference.py",
+        "sha256": "d8816a73f1df940e30c01298774bc92eccb12806b4c723623c7d840c0a311317"
+      }
+    }
+  },
+  "sources": {
+    "case_json": "example\\case.json",
+    "files": [
+      "example\\input\\measurements.csv"
+    ],
+    "input_sha256": {
+      "example\\input\\measurements.csv": "6ef664b33b6f291e7836561d14ad518efe1ac87cdbcfc7950141d3aa00164cbc"
+    }
+  },
+  "uncertainty": [
+    "效应量与区间采用 results.methods 及各条目中注明的方法；小样本、偏态、并列秩及模型诊断不足时需谨慎解释。",
+    "缺失与异常处置采用保守默认；若工单要求其他口径，须按工单另行记录并复核。"
+  ],
+  "change_records": [
+    {
+      "table": "measurements.csv",
+      "kind": "row_removed",
+      "record_id": "86",
+      "reason": "exact_duplicate",
+      "kept_record_id": "7"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "row_removed",
+      "record_id": "87",
+      "reason": "exact_duplicate",
+      "kept_record_id": "2"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "anomaly_retained",
+      "record_id": "17",
+      "field": "X1",
+      "value": "20.0",
+      "flag": "above_physical_hi",
+      "decision": "retain_with_flag"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "anomaly_retained",
+      "record_id": "52",
+      "field": "X2",
+      "value": "6.7209",
+      "flag": "iqr_candidate_high",
+      "decision": "retain_with_flag"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "anomaly_retained",
+      "record_id": "59",
+      "field": "X2",
+      "value": "7.5977",
+      "flag": "iqr_candidate_high",
+      "decision": "retain_with_flag"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "anomaly_retained",
+      "record_id": "62",
+      "field": "X2",
+      "value": "7.4637",
+      "flag": "iqr_candidate_high",
+      "decision": "retain_with_flag"
+    },
+    {
+      "table": "measurements.csv",
+      "kind": "anomaly_retained",
+      "record_id": "85",
+      "field": "X2",
+      "value": "8.0729",
+      "flag": "iqr_candidate_high",
+      "decision": "retain_with_flag"
+    }
+  ],
+  "consistency_check": {
+    "passed": true,
+    "diffs": []
+  },
+  "execution_issues": [],
+  "notes": [],
+  "pipeline": {
+    "name": "sci-stats-interpret",
+    "version": "1.3.0",
+    "deterministic_except_seeded_bootstrap": true
+  },
+  "cleaned_table": {
+    "measurements.csv": "cleaned\\measurements.csv.csv"
+  },
+  "descriptive_statistics": {
+    "measurements.csv": {
+      "X1": {
+        "n": 83,
+        "unit": "mg/L",
+        "mean": 1.2504686746987952,
+        "median": 0.8353,
+        "sd_sample": 2.3514004686842926,
+        "q1": 0.31445,
+        "q3": 1.8887,
+        "iqr": 1.5742500000000001,
+        "min": -1.02,
+        "max": 20.0,
+        "skewness": 6.311796427783507,
+        "normality_shapiro": {
+          "w": 0.48575491260372755,
+          "p": 1.4962915218451198e-15,
+          "status": "tested"
+        },
+        "se_mean": 0.2580997323845424,
+        "mean_ci95": {
+          "lower": 0.7370260874742419,
+          "upper": 1.7639112619233486,
+          "level": 0.95,
+          "method": "Student_t",
+          "df": 82
+        }
+      },
+      "X2": {
+        "n": 82,
+        "unit": "μg/mL",
+        "mean": 2.638037804878049,
+        "median": 2.2704500000000003,
+        "sd_sample": 1.5602689960894836,
+        "q1": 1.7386,
+        "q3": 3.32335,
+        "iqr": 1.58475,
+        "min": 0.59,
+        "max": 8.0729,
+        "skewness": 1.4749441726708181,
+        "normality_shapiro": {
+          "w": 0.8781921995498201,
+          "p": 1.276322072787919e-06,
+          "status": "tested"
+        },
+        "se_mean": 0.17230288632543042,
+        "mean_ci95": {
+          "lower": 2.2952091084641904,
+          "upper": 2.9808665012919073,
+          "level": 0.95,
+          "method": "Student_t",
+          "df": 81
+        }
+      }
+    }
+  },
+  "inferential_statistics": {
+    "measurements.csv": {
+      "group_comparisons": {
+        "X1": {
+          "design": "independent_multi_groups",
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "descriptive": {
+            "A": {
+              "n": 27,
+              "unit": "mg/L",
+              "mean": 0.7030111111111111,
+              "median": -0.0118,
+              "sd_sample": 3.8848964464303526,
+              "q1": -0.31135,
+              "q3": 0.36029999999999995,
+              "iqr": 0.67165,
+              "min": -1.02,
+              "max": 20.0,
+              "skewness": 5.073527425762401,
+              "normality_shapiro": {
+                "w": 0.2948116985964217,
+                "p": 2.3694011094407476e-10,
+                "status": "tested"
+              },
+              "se_mean": 0.7476486697067949,
+              "mean_ci95": {
+                "lower": -0.8338027392333881,
+                "upper": 2.2398249614556103,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 26
+              }
+            },
+            "B": {
+              "n": 28,
+              "unit": "mg/L",
+              "mean": 0.9953785714285713,
+              "median": 0.88985,
+              "sd_sample": 0.7683835227556146,
+              "q1": 0.43235,
+              "q3": 1.4814500000000002,
+              "iqr": 1.0491000000000001,
+              "min": -0.3924,
+              "max": 3.1397,
+              "skewness": 0.6433545138624873,
+              "normality_shapiro": {
+                "w": 0.9699222427030593,
+                "p": 0.5785016767264435,
+                "status": "tested"
+              },
+              "se_mean": 0.1452108366236497,
+              "mean_ci95": {
+                "lower": 0.697430545520534,
+                "upper": 1.2933265973366086,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 27
+              }
+            },
+            "C": {
+              "n": 28,
+              "unit": "mg/L",
+              "mean": 2.033464285714286,
+              "median": 2.06335,
+              "sd_sample": 0.815597100613471,
+              "q1": 1.568375,
+              "q3": 2.369075,
+              "iqr": 0.8007,
+              "min": 0.4969,
+              "max": 4.0335,
+              "skewness": 0.2951810599895269,
+              "normality_shapiro": {
+                "w": 0.9786970463336616,
+                "p": 0.8181247568629643,
+                "status": "tested"
+              },
+              "se_mean": 0.15413336416061213,
+              "mean_ci95": {
+                "lower": 1.7172087455217735,
+                "upper": 2.3497198259067984,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 27
+              }
+            }
+          },
+          "assumptions": {
+            "shapiro_by_group": {
+              "A": {
+                "w": 0.2948116985964217,
+                "p": 2.3694011094407476e-10,
+                "status": "tested"
+              },
+              "B": {
+                "w": 0.9699222427030593,
+                "p": 0.5785016767264435,
+                "status": "tested"
+              },
+              "C": {
+                "w": 0.9786970463336616,
+                "p": 0.8181247568629643,
+                "status": "tested"
+              }
+            },
+            "levene_median": {
+              "w": 0.5432822282554343,
+              "p": 0.5829663262715883
+            }
+          },
+          "primary_test": {
+            "method": "Kruskal-Wallis",
+            "statistic_h": 47.40987999158397,
+            "df": 2,
+            "p": 5.0707869734362007e-11,
+            "p_holm_across_features": 1.0141573946872401e-10
+          },
+          "effect_size": {
+            "name": "epsilon_squared",
+            "estimate": 0.5676234998947997,
+            "lower": 0.3838428286816594,
+            "upper": 0.7159428459606434,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          },
+          "posthoc": {
+            "method": "Dunn_with_Holm",
+            "comparisons": [
+              {
+                "pair": [
+                  "A",
+                  "B"
+                ],
+                "z": -3.5508278454786164,
+                "p_uncorrected": 0.00038402151950934214,
+                "p_holm": 0.0007680430390186843,
+                "reject_0.05": true,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.7195767195767195,
+                  "lower": -1.0,
+                  "upper": -0.4115980919434578,
+                  "se": 0.15713484026367722,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 106.0,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              },
+              {
+                "pair": [
+                  "A",
+                  "C"
+                ],
+                "z": -6.885279503381441,
+                "p_uncorrected": 5.767418280834746e-12,
+                "p_holm": 1.730225484250424e-11,
+                "reject_0.05": true,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.9153439153439153,
+                  "lower": -1.0,
+                  "upper": -0.6073652877106537,
+                  "se": 0.15713484026367722,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 32.0,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              },
+              {
+                "pair": [
+                  "B",
+                  "C"
+                ],
+                "z": -3.3651845809234855,
+                "p_uncorrected": 0.0007649246906775248,
+                "p_holm": 0.0007680430390186843,
+                "reject_0.05": true,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.6798469387755102,
+                  "lower": -0.9849590441752971,
+                  "upper": -0.3747348333757232,
+                  "se": 0.1556723020455847,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 125.5,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              }
+            ]
+          },
+          "decision_rule": "min group n<30 and at least one Shapiro–Wilk p<alpha -> Kruskal–Wallis",
+          "alpha": 0.05,
+          "feature": "X1",
+          "unit": "mg/L"
+        },
+        "X2": {
+          "design": "independent_multi_groups",
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "descriptive": {
+            "A": {
+              "n": 26,
+              "unit": "μg/mL",
+              "mean": 1.7297384615384612,
+              "median": 1.82955,
+              "sd_sample": 0.7929752586692339,
+              "q1": 1.0995249999999999,
+              "q3": 2.155425,
+              "iqr": 1.0559000000000003,
+              "min": 0.59,
+              "max": 3.2553,
+              "skewness": 0.36887060235008945,
+              "normality_shapiro": {
+                "w": 0.9421662278409937,
+                "p": 0.15129645551956517,
+                "status": "tested"
+              },
+              "se_mean": 0.15551524299041192,
+              "mean_ci95": {
+                "lower": 1.4094488230589108,
+                "upper": 2.050028100018012,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 25
+              }
+            },
+            "B": {
+              "n": 28,
+              "unit": "μg/mL",
+              "mean": 2.659060714285714,
+              "median": 2.613,
+              "sd_sample": 1.4247045355387398,
+              "q1": 1.71275,
+              "q3": 3.381225,
+              "iqr": 1.6684750000000002,
+              "min": 0.7603,
+              "max": 6.7209,
+              "skewness": 0.9067361404043746,
+              "normality_shapiro": {
+                "w": 0.9236611998940116,
+                "p": 0.042757963738257486,
+                "status": "tested"
+              },
+              "se_mean": 0.2692438494843778,
+              "mean_ci95": {
+                "lower": 2.106617967539043,
+                "upper": 3.2115034610323847,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 27
+              }
+            },
+            "C": {
+              "n": 28,
+              "unit": "μg/mL",
+              "mean": 3.460435714285715,
+              "median": 2.94825,
+              "sd_sample": 1.78745787916481,
+              "q1": 2.25535,
+              "q3": 4.1514,
+              "iqr": 1.8960499999999998,
+              "min": 1.5138,
+              "max": 8.0729,
+              "skewness": 1.4191544312462325,
+              "normality_shapiro": {
+                "w": 0.8403764126734794,
+                "p": 0.0006013803606558283,
+                "status": "tested"
+              },
+              "se_mean": 0.33779778766235913,
+              "mean_ci95": {
+                "lower": 2.7673319051605594,
+                "upper": 4.1535395234108705,
+                "level": 0.95,
+                "method": "Student_t",
+                "df": 27
+              }
+            }
+          },
+          "assumptions": {
+            "shapiro_by_group": {
+              "A": {
+                "w": 0.9421662278409937,
+                "p": 0.15129645551956517,
+                "status": "tested"
+              },
+              "B": {
+                "w": 0.9236611998940116,
+                "p": 0.042757963738257486,
+                "status": "tested"
+              },
+              "C": {
+                "w": 0.8403764126734794,
+                "p": 0.0006013803606558283,
+                "status": "tested"
+              }
+            },
+            "levene_median": {
+              "w": 3.193711035942744,
+              "p": 0.04636721139500374
+            }
+          },
+          "primary_test": {
+            "method": "Kruskal-Wallis",
+            "statistic_h": 18.11376677979672,
+            "df": 2,
+            "p": 0.00011658576332704252,
+            "p_holm_across_features": 0.00011658576332704252
+          },
+          "effect_size": {
+            "name": "epsilon_squared",
+            "estimate": 0.2039717313898319,
+            "lower": 0.0982453805388484,
+            "upper": 0.381168256881388,
+            "level": 0.95,
+            "method": "percentile_group_bootstrap",
+            "bootstrap_B": 400,
+            "bootstrap_seed": 20261222,
+            "negative_values_truncated_to_zero": true
+          },
+          "posthoc": {
+            "method": "Dunn_with_Holm",
+            "comparisons": [
+              {
+                "pair": [
+                  "A",
+                  "B"
+                ],
+                "z": -2.5947114554631563,
+                "p_uncorrected": 0.009467035923953112,
+                "p_holm": 0.018934071847906225,
+                "reject_0.05": true,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.4010989010989011,
+                  "lower": -0.7121295015290311,
+                  "upper": -0.09006830066877114,
+                  "se": 0.15869199785480737,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 218.0,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              },
+              {
+                "pair": [
+                  "A",
+                  "C"
+                ],
+                "z": -4.230065835081707,
+                "p_uncorrected": 2.336229296889037e-05,
+                "p_holm": 7.008687890667111e-05,
+                "reject_0.05": true,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.6785714285714286,
+                  "lower": -0.9896020290015586,
+                  "upper": -0.3675408281412986,
+                  "se": 0.15869199785480737,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 117.0,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              },
+              {
+                "pair": [
+                  "B",
+                  "C"
+                ],
+                "z": -1.666506786056881,
+                "p_uncorrected": 0.09561251771511627,
+                "p_holm": 0.09561251771511627,
+                "reject_0.05": false,
+                "rank_biserial_first_minus_second": {
+                  "estimate": -0.25,
+                  "lower": -0.5551173193424789,
+                  "upper": 0.05511731934247888,
+                  "se": 0.15567496226930974,
+                  "level": 0.95,
+                  "method": "rank_biserial_U_normal_approx",
+                  "name": "rank_biserial",
+                  "u_x": 294.0,
+                  "direction": "positive_means_x_stochastically_greater_than_y"
+                }
+              }
+            ]
+          },
+          "decision_rule": "min group n<30 and at least one Shapiro–Wilk p<alpha -> Kruskal–Wallis",
+          "alpha": 0.05,
+          "feature": "X2",
+          "unit": "μg/mL"
+        }
+      },
+      "correlations": {},
+      "regressions": {}
+    }
+  },
+  "effect_sizes": {
+    "measurements.csv": {
+      "omnibus": {
+        "X1": {
+          "name": "epsilon_squared",
+          "estimate": 0.5676234998947997,
+          "lower": 0.3838428286816594,
+          "upper": 0.7159428459606434,
+          "level": 0.95,
+          "method": "percentile_group_bootstrap",
+          "bootstrap_B": 400,
+          "bootstrap_seed": 20261222,
+          "negative_values_truncated_to_zero": true
+        },
+        "X2": {
+          "name": "epsilon_squared",
+          "estimate": 0.2039717313898319,
+          "lower": 0.0982453805388484,
+          "upper": 0.381168256881388,
+          "level": 0.95,
+          "method": "percentile_group_bootstrap",
+          "bootstrap_B": 400,
+          "bootstrap_seed": 20261222,
+          "negative_values_truncated_to_zero": true
+        }
+      },
+      "pairwise": {
+        "X1": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "z": -3.5508278454786164,
+            "p_uncorrected": 0.00038402151950934214,
+            "p_holm": 0.0007680430390186843,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.7195767195767195,
+              "lower": -1.0,
+              "upper": -0.4115980919434578,
+              "se": 0.15713484026367722,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 106.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "z": -6.885279503381441,
+            "p_uncorrected": 5.767418280834746e-12,
+            "p_holm": 1.730225484250424e-11,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.9153439153439153,
+              "lower": -1.0,
+              "upper": -0.6073652877106537,
+              "se": 0.15713484026367722,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 32.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "z": -3.3651845809234855,
+            "p_uncorrected": 0.0007649246906775248,
+            "p_holm": 0.0007680430390186843,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.6798469387755102,
+              "lower": -0.9849590441752971,
+              "upper": -0.3747348333757232,
+              "se": 0.1556723020455847,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 125.5,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          }
+        ],
+        "X2": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "z": -2.5947114554631563,
+            "p_uncorrected": 0.009467035923953112,
+            "p_holm": 0.018934071847906225,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.4010989010989011,
+              "lower": -0.7121295015290311,
+              "upper": -0.09006830066877114,
+              "se": 0.15869199785480737,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 218.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "z": -4.230065835081707,
+            "p_uncorrected": 2.336229296889037e-05,
+            "p_holm": 7.008687890667111e-05,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.6785714285714286,
+              "lower": -0.9896020290015586,
+              "upper": -0.3675408281412986,
+              "se": 0.15869199785480737,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 117.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "z": -1.666506786056881,
+            "p_uncorrected": 0.09561251771511627,
+            "p_holm": 0.09561251771511627,
+            "reject_0.05": false,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.25,
+              "lower": -0.5551173193424789,
+              "upper": 0.05511731934247888,
+              "se": 0.15567496226930974,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 294.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          }
+        ]
+      },
+      "correlations": {}
+    }
+  },
+  "confidence_intervals": {
+    "measurements.csv": {
+      "mean_ci95": {
+        "X1": {
+          "lower": 0.7370260874742419,
+          "upper": 1.7639112619233486,
+          "level": 0.95,
+          "method": "Student_t",
+          "df": 82
+        },
+        "X2": {
+          "lower": 2.2952091084641904,
+          "upper": 2.9808665012919073,
+          "level": 0.95,
+          "method": "Student_t",
+          "df": 81
+        }
+      },
+      "comparison_effects": {
+        "X1": {
+          "name": "epsilon_squared",
+          "estimate": 0.5676234998947997,
+          "lower": 0.3838428286816594,
+          "upper": 0.7159428459606434,
+          "level": 0.95,
+          "method": "percentile_group_bootstrap",
+          "bootstrap_B": 400,
+          "bootstrap_seed": 20261222,
+          "negative_values_truncated_to_zero": true
+        },
+        "X2": {
+          "name": "epsilon_squared",
+          "estimate": 0.2039717313898319,
+          "lower": 0.0982453805388484,
+          "upper": 0.381168256881388,
+          "level": 0.95,
+          "method": "percentile_group_bootstrap",
+          "bootstrap_B": 400,
+          "bootstrap_seed": 20261222,
+          "negative_values_truncated_to_zero": true
+        }
+      },
+      "mean_differences": {
+        "X1": null,
+        "X2": null
+      },
+      "posthoc": {
+        "X1": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "z": -3.5508278454786164,
+            "p_uncorrected": 0.00038402151950934214,
+            "p_holm": 0.0007680430390186843,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.7195767195767195,
+              "lower": -1.0,
+              "upper": -0.4115980919434578,
+              "se": 0.15713484026367722,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 106.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "z": -6.885279503381441,
+            "p_uncorrected": 5.767418280834746e-12,
+            "p_holm": 1.730225484250424e-11,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.9153439153439153,
+              "lower": -1.0,
+              "upper": -0.6073652877106537,
+              "se": 0.15713484026367722,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 32.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "z": -3.3651845809234855,
+            "p_uncorrected": 0.0007649246906775248,
+            "p_holm": 0.0007680430390186843,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.6798469387755102,
+              "lower": -0.9849590441752971,
+              "upper": -0.3747348333757232,
+              "se": 0.1556723020455847,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 125.5,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          }
+        ],
+        "X2": [
+          {
+            "pair": [
+              "A",
+              "B"
+            ],
+            "z": -2.5947114554631563,
+            "p_uncorrected": 0.009467035923953112,
+            "p_holm": 0.018934071847906225,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.4010989010989011,
+              "lower": -0.7121295015290311,
+              "upper": -0.09006830066877114,
+              "se": 0.15869199785480737,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 218.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "A",
+              "C"
+            ],
+            "z": -4.230065835081707,
+            "p_uncorrected": 2.336229296889037e-05,
+            "p_holm": 7.008687890667111e-05,
+            "reject_0.05": true,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.6785714285714286,
+              "lower": -0.9896020290015586,
+              "upper": -0.3675408281412986,
+              "se": 0.15869199785480737,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 117.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          },
+          {
+            "pair": [
+              "B",
+              "C"
+            ],
+            "z": -1.666506786056881,
+            "p_uncorrected": 0.09561251771511627,
+            "p_holm": 0.09561251771511627,
+            "reject_0.05": false,
+            "rank_biserial_first_minus_second": {
+              "estimate": -0.25,
+              "lower": -0.5551173193424789,
+              "upper": 0.05511731934247888,
+              "se": 0.15567496226930974,
+              "level": 0.95,
+              "method": "rank_biserial_U_normal_approx",
+              "name": "rank_biserial",
+              "u_x": 294.0,
+              "direction": "positive_means_x_stochastically_greater_than_y"
+            }
+          }
+        ]
+      },
+      "correlations": {},
+      "regressions": {}
+    }
+  },
+  "interpretation": {
+    "measurements.csv": [
+      "数据口径：原始 86 行，纳入 84 行；精确重复 2 行、主键重复 0 行已记录；缺失不填补，5 条异常仅标记并保留。",
+      "X1：Kruskal-Wallis，p=5.071e-11；跨字段 Holm p=1.014e-10，epsilon_squared=0.5676（95%CI 0.3838～0.7159，percentile_group_bootstrap）；统计上差异有统计学意义（α=0.05）。关联结果不作因果解释；区间反映估计不确定性，不是个体观测范围。",
+      "X2：Kruskal-Wallis，p=0.0001166；跨字段 Holm p=0.0001166，epsilon_squared=0.204（95%CI 0.09825～0.3812，percentile_group_bootstrap）；统计上差异有统计学意义（α=0.05）。关联结果不作因果解释；区间反映估计不确定性，不是个体观测范围。"
+    ]
+  },
+  "charts": [],
+  "report": "report.md"
+}

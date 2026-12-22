@@ -1,0 +1,31 @@
+{
+  "case_id": "demo-synthetic-stats-001",
+  "note": "本案例为人工合成演示数据（固定种子 42），仅用于说明接口与计算流程，不是平台正式案例或预制作答。",
+  "tables": [{"name": "measurements", "path": "input/measurements.csv"}],
+  "dictionary": {
+    "fields": [
+      {"name": "SAMPLE_ID", "type": "id", "is_key": true, "description": "样本主键"},
+      {"name": "GROUP", "type": "categorical", "is_group": true, "description": "独立分组 A/B/C"},
+      {"name": "X1", "type": "numeric", "unit": "mg/L", "bounds": {"lo": -5, "hi": 5}, "description": "正态近似测量指标"},
+      {"name": "X2", "type": "numeric", "unit": "μg/mL", "description": "右偏测量指标"}
+    ]
+  },
+  "rules": {"dedup": {"keys": ["SAMPLE_ID"]}, "bounds": {"X1": {"lo": -5, "hi": 5}}},
+  "workorder": [
+    "1. 按 SAMPLE_ID 识别近似重复；精确整行重复保留首行。",
+    "2. -999 为录入缺失，ND 为未检测，<0.1 为低于检出限；均不填补。",
+    "3. X1 超出 [-5,5] 标记异常但保留。",
+    "4. 比较 A/B/C 三组的 X1、X2：前提检查、主检验、事后多重比较、效应量及95%置信区间。",
+    "5. 给出方向明确且不作因果夸大的结果解释。"
+  ],
+  "output_contract": {
+    "cleaned_table": "清洗表路径",
+    "descriptive_statistics": "逐字段描述统计",
+    "inferential_statistics": "主检验与事后比较",
+    "effect_sizes": "效应量及区间",
+    "confidence_intervals": "关键估计置信区间",
+    "interpretation": "结果解释",
+    "charts": "图表列表",
+    "report": "同源报告"
+  }
+}
