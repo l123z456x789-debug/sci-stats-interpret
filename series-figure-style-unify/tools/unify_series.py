@@ -245,10 +245,30 @@ def extract_style(style_obj):
     }
     if not isinstance(style_obj, dict):
         return out
+    # unwrap single-key style wrappers: {"style": {...}}, {"rules": {...}}, {"theme": {...}}
+    for _ in range(2):
+        for wk in ("style", "rules", "theme", "requirements", "series_style", "visual"):
+            v = style_obj.get(wk)
+            if isinstance(v, dict) and any(k in v for k in
+                    ("palette", "font", "fonts", "font_family", "colors",
+                     "stroke_width", "color_map", "objects", "line")):
+                style_obj = v
+                break
     # palette: list of colors, or a NAMED dict {primary/secondary/accent/line/text/...}
     pal = _first(style_obj, "palette", "colors_palette", "color_palette", "palette_colors")
     if pal is None and isinstance(style_obj.get("colors"), list):
         pal = style_obj["colors"]
+    if pal is None and isinstance(style_obj.get("colors"), dict):
+        pal = style_obj["colors"].get("palette") or style_obj["colors"].get("series") \
+            or style_obj["colors"].get("list")
+    # named roles may also live inside a "colors" dict
+    if isinstance(style_obj.get("colors"), dict):
+        for key, attr in (("text", "text_color"), ("line", "stroke_color"),
+                          ("background", "background")):
+            if out[attr] is None and isinstance(style_obj["colors"].get(key), str):
+                c = norm_color(style_obj["colors"][key])
+                if c:
+                    out[attr] = c
     if pal is not None:
         if isinstance(pal, dict):
             role_order = [k for k in ("primary", "secondary", "accent", "tertiary",
@@ -720,41 +740,70 @@ def apply_terms(root, term_map):
 # asset substitution
 # ---------------------------------------------------------------------------
 
+def _entry_from_dict(item):
+    return {"object": item.get("object") or item.get("name") or item.get("target") or item.get("replace"),
+            "asset": (item.get("asset") or item.get("file") or item.get("svg")
+                      or item.get("source") or item.get("icon")),
+            "target": item.get("target") or item.get("selector"),
+            "count": item.get("count") or item.get("occurrences"),
+            "match": item.get("match") or item.get("by") or item.get("style_key"),
+            "figures": item.get("figures") or item.get("apply_to")}
+
+
+def _entry_from_pair(obj, val):
+    e = {"object": obj}
+    if isinstance(val, str):
+        e["asset"] = val
+    elif isinstance(val, list) and val and isinstance(val[0], str):
+        e["asset"] = val[0]  # first asset for this object
+    elif isinstance(val, dict):
+        e.update({"asset": val.get("asset") or val.get("file") or val.get("svg")
+                  or val.get("source") or val.get("icon"),
+                  "target": val.get("target"),
+                  "count": val.get("count"),
+                  "match": val.get("match") or val.get("style_key"),
+                  "figures": val.get("figures") or val.get("apply_to") or val.get("figure")})
+    return e
+
+
 def asset_entries(assets_map_obj):
     """Return list of entries: {object, asset, target, count, match, figures}."""
     entries = []
-    if isinstance(assets_map_obj, dict):
-        direct = assets_map_obj.get("mapping") or assets_map_obj.get("assets") or assets_map_obj.get("replace")
-        if isinstance(direct, dict):
-            for obj, val in direct.items():
-                if isinstance(val, str):
-                    entries.append({"object": obj, "asset": val})
-                elif isinstance(val, dict):
-                    entries.append({"object": obj, "asset": val.get("asset") or val.get("file") or val.get("svg"),
-                                    "target": val.get("target"), "count": val.get("count"),
-                                    "match": val.get("match") or val.get("style_key"),
-                                    "figures": val.get("figures") or val.get("apply_to") or val.get("figure")})
-        else:
-            for obj, val in assets_map_obj.items():
-                if isinstance(val, str):
-                    entries.append({"object": obj, "asset": val})
-                elif isinstance(val, dict):
-                    entries.append({"object": obj, "asset": val.get("asset") or val.get("file") or val.get("svg"),
-                                    "target": val.get("target"), "count": val.get("count"),
-                                    "match": val.get("match") or val.get("style_key"),
-                                    "figures": val.get("figures") or val.get("apply_to") or val.get("figure")})
-    elif isinstance(assets_map_obj, list):
+    if isinstance(assets_map_obj, list):
         for item in assets_map_obj:
             if isinstance(item, dict):
-                entries.append({
-                    "object": item.get("object") or item.get("name") or item.get("target"),
-                    "asset": item.get("asset") or item.get("file") or item.get("svg") or item.get("source"),
-                    "target": item.get("target") or item.get("selector"),
-                    "count": item.get("count") or item.get("occurrences"),
-                    "match": item.get("match") or item.get("by"),
-                    "figures": item.get("figures") or item.get("apply_to"),
-                })
-    return [e for e in entries if e["asset"]]
+                e = _entry_from_dict(item)
+                if e["asset"]:
+                    entries.append(e)
+        return entries
+    if not isinstance(assets_map_obj, dict):
+        return entries
+
+    # wrappers: "assets" / "objects" / "mapping" / "replace" / "replacements"
+    inner = None
+    for key in ("mapping", "assets", "objects", "replace", "replacements"):
+        v = assets_map_obj.get(key)
+        if isinstance(v, (dict, list)):
+            inner = v
+            break
+    if inner is None:
+        inner = {k: v for k, v in assets_map_obj.items()
+                 if k not in ("schema_version", "description", "notes", "__error__")}
+        if not inner:
+            return entries
+
+    if isinstance(inner, list):
+        for item in inner:
+            if isinstance(item, dict):
+                e = _entry_from_dict(item)
+                if e["asset"]:
+                    entries.append(e)
+    else:
+        for obj, val in inner.items():
+            e = _entry_from_pair(obj, val)
+            if e.get("asset"):
+                entries.append(e)
+    return entries
 
 
 def element_bbox(el):
@@ -1059,14 +1108,21 @@ def main():
     if terms_path and os.path.isfile(terms_path):
         term_map = read_csv_dict(terms_path)
 
-    # resolve asset svgs
+    # resolve asset svgs (exact basename first, then fuzzy substring match)
     asset_files = {}
+    svg_bases = {os.path.basename(f).lower(): f for f in disc["svgs"]}
     for e in entries:
         a = e["asset"]
         if a.lower().endswith(".svg"):
-            cand = [f for f in disc["svgs"] if os.path.basename(f).lower() == os.path.basename(a).lower()]
-            if cand:
-                asset_files[a] = cand[0]
+            b = os.path.basename(a).lower()
+            if b in svg_bases:
+                asset_files[a] = svg_bases[b]
+            else:
+                stem = os.path.splitext(b)[0]
+                cands = [p for base, p in svg_bases.items()
+                         if stem in base or base in stem]
+                if len(cands) == 1:
+                    asset_files[a] = cands[0]
 
     asset_roots = {}
     for e in entries:

@@ -31,9 +31,10 @@
   使平行角色跨图对齐；显式 color_map/objects 规则优先）→ 按 assets_map 做素材替换（等比缩放入原包围盒、
   保留原 id 与文字标注、素材内部颜色按“素材用对优先”原则原样保留、替换处打 `data-asset` 标记、
   支持 count 与 per-figure 限定）→ 无 style.json 时以参考图推导调色板/字体/线宽/墨水色；
-  ③ 渲染 PNG（cairosvg/rsvg/inkscape/ImageMagick/svglib 依序，失败才调用生图模型并附逐字列出
-  文字/颜色/结构的严格提示词）；④ 按合同生成 result.json（合同文件缺失时按字段语义从管线产物
-  复制/改名补齐，仍缺失的字段显式列出要求人工补齐，绝不虚构）；⑤ QA 自检循环；⑥ 收尾汇报。
+  ③ 渲染 PNG（cairosvg/rsvg/inkscape/ImageMagick/svglib 依序，最后用包内纯标准库栅格器
+  `raster_fallback.py` 兜底——任何无渲染器的环境都能产出合法 PNG；仍失败才调用生图模型并附逐字
+  列出文字/颜色/结构的严格提示词）；④ 按合同生成 result.json（合同文件缺失时按字段语义从管线
+  产物复制/改名补齐，仍缺失的字段显式列出要求人工补齐，绝不虚构）；⑤ QA 自检循环；⑥ 收尾汇报。
 - **生图模型使用边界**：只用于无本地渲染器时的栅格化与题目点名的新图生成，提示词强制要求逐字保留
   标注、数量与版面；绝不用于重画已有图稿。
 - **如何复用**：新案例只需把材料放入 `/input` 后执行 `python3 tools/run_all.py`；产出的
@@ -65,6 +66,10 @@
    `run_all.py` 一键跑完全部流程后 7 个文件全部按合同路径实际产出（PNG 复制进 `previews/` 子目录、
    `assets_map.json` 由 asset_mapping.json 按字段语义补齐、`changes.md` 由 change_log.json 补齐），
    result.json 顶层与嵌套双形态 7 字段零缺失、case_id 正确、`contract_compliance.all_present = true`。
+5. **无渲染器兜底与加固格式**：`raster_fallback.py`（纯标准库栅格器）单独验证产出合法 PNG
+   （47KB、PNG 头正确、形状与文字可辨）；style.json 的 `{"style": {"colors": {"palette": [...],
+   "text": ..., "line": ...}}}` 包裹结构与 assets_map.json 的 `{"assets": [{name, source, count,
+   apply_to}]}` 数组结构实测解析正确，管线全流程通过（合同全 present、PNG 全产出）。
 
 **已知限制（如实说明）**：素材 SVG 与目标对象包围盒长宽比差异大时，等比缩放会留白（未做裁剪变形，
 以保证素材完整）；依赖 CSS 类选择器而非属性的复杂 SVG，统一以行内属性覆盖实现，效果等价但 SVG 会
