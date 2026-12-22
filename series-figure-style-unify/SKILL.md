@@ -164,7 +164,8 @@ python3 /skills/weekly-skill/tools/qa_check.py \
 `objects`（按对象名指定颜色/字体/线宽的规则）。颜色支持 #hex、rgb()、命名色。
 
 **assets_map.json / objects_spec**（可缺省）：形如 `{"mapping": {"对象名": "素材.svg"}}`、
-直接 `{"对象名": "素材.svg"}`、`{"对象名": {"asset": "素材.svg", "style_key": "角色"}}`、或对象数组
+直接 `{"对象名": "素材.svg"}`、`{"对象名": {"asset": "素材.svg", "style_key": "角色",
+"figures": ["series_b.svg"]}}`（figures/apply_to 限定只作用于指定图）、或对象数组
 `[{"object","asset","count","match"}]`。素材名对应输入目录中的同名 SVG。替换策略：按
 id/class/data-name/aria-label/文本 匹配对象，把素材内容等比缩放放进原对象包围盒，位置与 id 保留、
 原对象文字标注保留（术语规范化后）、素材内部颜色按“素材用对优先”原样保留、替换数量与匹配数一致

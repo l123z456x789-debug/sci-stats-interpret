@@ -721,7 +721,7 @@ def apply_terms(root, term_map):
 # ---------------------------------------------------------------------------
 
 def asset_entries(assets_map_obj):
-    """Return list of entries: {object, asset, target, count, match}."""
+    """Return list of entries: {object, asset, target, count, match, figures}."""
     entries = []
     if isinstance(assets_map_obj, dict):
         direct = assets_map_obj.get("mapping") or assets_map_obj.get("assets") or assets_map_obj.get("replace")
@@ -732,7 +732,8 @@ def asset_entries(assets_map_obj):
                 elif isinstance(val, dict):
                     entries.append({"object": obj, "asset": val.get("asset") or val.get("file") or val.get("svg"),
                                     "target": val.get("target"), "count": val.get("count"),
-                                    "match": val.get("match") or val.get("style_key")})
+                                    "match": val.get("match") or val.get("style_key"),
+                                    "figures": val.get("figures") or val.get("apply_to") or val.get("figure")})
         else:
             for obj, val in assets_map_obj.items():
                 if isinstance(val, str):
@@ -740,7 +741,8 @@ def asset_entries(assets_map_obj):
                 elif isinstance(val, dict):
                     entries.append({"object": obj, "asset": val.get("asset") or val.get("file") or val.get("svg"),
                                     "target": val.get("target"), "count": val.get("count"),
-                                    "match": val.get("match") or val.get("style_key")})
+                                    "match": val.get("match") or val.get("style_key"),
+                                    "figures": val.get("figures") or val.get("apply_to") or val.get("figure")})
     elif isinstance(assets_map_obj, list):
         for item in assets_map_obj:
             if isinstance(item, dict):
@@ -750,6 +752,7 @@ def asset_entries(assets_map_obj):
                     "target": item.get("target") or item.get("selector"),
                     "count": item.get("count") or item.get("occurrences"),
                     "match": item.get("match") or item.get("by"),
+                    "figures": item.get("figures") or item.get("apply_to"),
                 })
     return [e for e in entries if e["asset"]]
 
@@ -947,6 +950,17 @@ def fingerprint(root):
     return {"element_counts": counts, "texts": texts}
 
 
+def _entry_applies(entry, figure_basename):
+    """Honor per-figure constraints of an asset entry ('figures'/'apply_to')."""
+    figs = entry.get("figures")
+    if not figs:
+        return True
+    if isinstance(figs, str):
+        figs = [figs]
+    wanted = {os.path.basename(str(f)).lower() for f in figs}
+    return figure_basename.lower() in wanted
+
+
 def process_figure(path, style, term_map, asset_ops, role_colors):
     tree = load_svg(path)
     root = tree.getroot()
@@ -955,6 +969,8 @@ def process_figure(path, style, term_map, asset_ops, role_colors):
         "terms": 0, "font": 0, "stroke": 0, "palette": 0,
         "object_styles": 0, "role_colors": 0, "assets": {},
     }
+    figure_basename = os.path.basename(path)
+    applied_asset_ops = [op for op in asset_ops if _entry_applies(op[0], figure_basename)]
     # figure-local color mapping: frequency rank inside THIS figure decides
     # the slot in the series palette, so parallel roles line up across figures
     mapping = build_mapping(collect_usage([root]), style)
@@ -965,7 +981,7 @@ def process_figure(path, style, term_map, asset_ops, role_colors):
     ops["palette"] = apply_palette(root, mapping)
     ops["object_styles"] = apply_object_styles(root, style["object_styles"])
     ops["role_colors"] = apply_role_colors(root, role_colors)
-    for entry, asset_root in asset_ops:
+    for entry, asset_root in applied_asset_ops:
         n = substitute_asset(root, entry, asset_root, mapping)
         ops["assets"][entry["asset"]] = n
     # second pass: unify style attributes of the inserted asset content too
